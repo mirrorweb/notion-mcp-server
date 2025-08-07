@@ -10,11 +10,15 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "tsc -build && node scripts/build-cli.js",
-    "dev": "tsx watch scripts/start-server.ts"
+    "build": "tsc -build && node scripts/build-cli.js && node scripts/build-oauth-cli.js",
+    "build:oauth": "tsc -build && node scripts/build-oauth-cli.js",
+    "dev": "tsx watch scripts/start-server.ts",
+    "dev:oauth": "tsx scripts/start-oauth-server.ts --enable-oauth",
+    "dev:oauth:http": "tsx scripts/start-oauth-server.ts --transport http --enable-oauth"
   },
   "bin": {
-    "notion-mcp-server": "bin/cli.mjs"
+    "notion-mcp-server": "bin/cli.mjs",
+    "notion-mcp-oauth": "bin/notion-mcp-oauth.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.13.3",
